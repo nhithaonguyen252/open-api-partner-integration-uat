@@ -1,0 +1,8 @@
+# Moi truong ao va file tam
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+*.pyc
+.vscode/
+data/ket_qua_doi_chieu.xlsx

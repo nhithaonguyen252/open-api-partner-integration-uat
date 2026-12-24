@@ -1,0 +1,58 @@
+### Cai extension "REST Client" (humao.rest-client) trong VS Code, bam "Send Request" tren moi dong ###
+@base = http://127.0.0.1:8000
+@token = demo-valid-token
+
+### 1. Tao giao dich - thanh cong (201)
+POST {{base}}/v1/transactions
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"partner_ref": "PARTNER-0001", "from_account": "ACC001", "to_account": "ACC002", "amount": 150000, "currency": "VND", "description": "Thanh toan don 0001"}
+
+### 2. Gui lai cung partner_ref - loi trung (409)
+POST {{base}}/v1/transactions
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"partner_ref": "PARTNER-0001", "from_account": "ACC001", "to_account": "ACC002", "amount": 150000}
+
+### 3. Sai token (401)
+POST {{base}}/v1/transactions
+Authorization: Bearer sai-token
+Content-Type: application/json
+
+{"partner_ref": "PARTNER-0002", "from_account": "ACC001", "to_account": "ACC002", "amount": 1000}
+
+### 4. Thieu truong amount (400)
+POST {{base}}/v1/transactions
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"partner_ref": "PARTNER-0003", "from_account": "ACC001", "to_account": "ACC002"}
+
+### 5. Khong du so du (422) - ACC003 chi co 100.000
+POST {{base}}/v1/transactions
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"partner_ref": "PARTNER-0004", "from_account": "ACC003", "to_account": "ACC002", "amount": 500000}
+
+### 6. Gia lap timeout (504)
+POST {{base}}/v1/transactions
+Authorization: Bearer {{token}}
+X-Simulate: timeout
+Content-Type: application/json
+
+{"partner_ref": "PARTNER-0005", "from_account": "ACC001", "to_account": "ACC002", "amount": 1000}
+
+### 7. Kiem tra trang thai giao dich (200)
+GET {{base}}/v1/transactions/TXN0001
+Authorization: Bearer {{token}}
+
+### 8. Giao dich khong ton tai (404)
+GET {{base}}/v1/transactions/TXN9999
+Authorization: Bearer {{token}}
+
+### 9. Xem so du (200) - thu so du ACC001 sau giao dich #1
+GET {{base}}/v1/accounts/ACC001/balance
+Authorization: Bearer {{token}}
