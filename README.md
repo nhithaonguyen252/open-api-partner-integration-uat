@@ -73,4 +73,4 @@ Python, FastAPI, pytest, pandas, SQLite, matplotlib, Excel, VS Code (REST Client
 
 ## Tác giả
 
-[Họ và tên của bạn] · [Email] · [LinkedIn]
+Nguyễn Trần Thảo Nhi
